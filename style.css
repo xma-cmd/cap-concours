@@ -1,4 +1,5 @@
-*{box-sizing:border-box} :root{--navy:#101d35;--blue:#18365d;--cyan:#39c7e8;--bg:#f3f6fb;--ink:#17243a;--muted:#718096;--white:#fff}
+*{box-sizing:border-box}
+:root{--navy:#101d35;--blue:#18365d;--cyan:#39c7e8;--bg:#f3f6fb;--ink:#17243a;--muted:#718096;--white:#fff}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;padding-bottom:86px}
 .topbar{background:var(--navy);color:white;display:flex;align-items:center;gap:11px;padding:15px 18px;position:sticky;top:0;z-index:5}
 .brand-mark{width:42px;height:42px;border-radius:13px;background:var(--cyan);color:var(--navy);display:grid;place-items:center;font-weight:900}
@@ -28,8 +29,10 @@ h1{font-size:27px;margin:0 0 8px;color:var(--navy)}h2{font-size:19px;margin:0 0 
 .feedback{font-size:13px;line-height:1.5;margin:13px 0;color:#42536a;min-height:18px}
 .primary,.secondary{border:0;border-radius:12px;padding:14px 17px;font-weight:bold;width:100%;margin-top:12px;font-size:14px}
 .primary{background:var(--navy);color:white}.primary:disabled{opacity:.35}.secondary{background:#edf2f7;color:var(--navy)}
-label{display:block;font-size:13px;font-weight:bold;margin:12px 0 8px}input{width:100%;padding:14px;border:1px solid #dce4ee;border-radius:11px;font-size:15px}
+label{display:block;font-size:13px;font-weight:bold;margin:12px 0 8px}
+input{width:100%;padding:14px;border:1px solid #dce4ee;border-radius:11px;font-size:15px}
 .big-rate{text-align:center;font-size:48px;font-weight:900;color:#168eb5;padding:15px}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px #10213b10;z-index:10}
 .nav-item{border:0;background:transparent;color:#8491a4;font-size:10px;display:grid;gap:3px;justify-items:center;min-width:60px}.nav-item span{font-size:20px}.nav-item.selected{color:#168eb5;font-weight:bold}
+.account-card{margin:18px 0}.auth-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}.auth-buttons button{margin-top:14px}.hidden{display:none!important}
 @media(min-width:600px){main{padding-top:32px}.action-card{min-height:140px}}
