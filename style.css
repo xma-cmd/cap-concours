@@ -1,0 +1,35 @@
+*{box-sizing:border-box} :root{--navy:#101d35;--blue:#18365d;--cyan:#39c7e8;--bg:#f3f6fb;--ink:#17243a;--muted:#718096;--white:#fff}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;padding-bottom:86px}
+.topbar{background:var(--navy);color:white;display:flex;align-items:center;gap:11px;padding:15px 18px;position:sticky;top:0;z-index:5}
+.brand-mark{width:42px;height:42px;border-radius:13px;background:var(--cyan);color:var(--navy);display:grid;place-items:center;font-weight:900}
+.topbar strong{display:block;letter-spacing:.5px}.topbar small{display:block;color:#b9c8df;font-size:11px;margin-top:3px}
+.status{margin-left:auto;font-size:10px;color:#8de2a9;white-space:nowrap}
+main{max-width:680px;margin:auto;padding:23px 17px}
+.screen{display:none}.screen.active{display:block}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#268eb2;margin:5px 0 9px}
+h1{font-size:27px;margin:0 0 8px;color:var(--navy)}h2{font-size:19px;margin:0 0 10px}
+.muted{color:var(--muted);font-size:14px;line-height:1.5}
+.hero-card{margin:22px 0 15px;background:linear-gradient(135deg,#142947,#20517b);color:white;border-radius:20px;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 8px 20px #18365d22}
+.hero-card h2{font-size:20px;margin:8px 0}.light{color:#a9ddeb}.light-text{color:#d2deed;font-size:12px;margin:0}
+.progress-ring{width:76px;height:76px;border:6px solid #39c7e8;border-radius:50%;display:grid;place-items:center;font-weight:bold;flex-shrink:0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 25px}
+.stat{background:white;padding:16px;border-radius:15px;box-shadow:0 3px 12px #10213b0b}.stat strong{display:block;font-size:25px;color:#168eb5}.stat span{display:block;font-size:11px;color:var(--muted);margin-top:5px}
+.section-title{margin:23px 0 13px}.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.action-card{border:0;text-align:left;background:white;border-radius:16px;padding:17px;min-height:125px;box-shadow:0 3px 12px #10213b0b;color:var(--ink)}
+.action-card span{display:block;font-size:25px;margin-bottom:12px}.action-card b{display:block;font-size:14px}.action-card small{display:block;color:var(--muted);margin-top:5px}
+.offline-note{font-size:11px;line-height:1.5;color:#527b67;background:#e5f5eb;border-radius:12px;padding:12px;margin-top:20px}
+.back{border:0;background:transparent;color:#168eb5;font-weight:bold;padding:5px 0 20px;font-size:14px}
+.quiz-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:18px 0 10px}
+.question-card{background:white;padding:20px;border-radius:18px;box-shadow:0 4px 18px #10213b0b;margin-top:16px}
+.tag{display:inline-block;background:#e8f7fb;color:#168eb5;border-radius:20px;padding:6px 9px;font-size:10px;font-weight:bold;margin-bottom:15px}
+.question-card h2{font-size:18px;line-height:1.45;margin:5px 0 18px}
+.answers{display:grid;gap:10px}.answer{border:1px solid #dce4ee;background:white;border-radius:12px;padding:13px;text-align:left;font-size:14px;color:var(--ink)}
+.answer:disabled{opacity:1}.answer.chosen{border-color:#229dc2;background:#e9f8fc}.answer.correct{border-color:#25a568;background:#e8f7ef}.answer.wrong{border-color:#dc6464;background:#fff0f0}
+.feedback{font-size:13px;line-height:1.5;margin:13px 0;color:#42536a;min-height:18px}
+.primary,.secondary{border:0;border-radius:12px;padding:14px 17px;font-weight:bold;width:100%;margin-top:12px;font-size:14px}
+.primary{background:var(--navy);color:white}.primary:disabled{opacity:.35}.secondary{background:#edf2f7;color:var(--navy)}
+label{display:block;font-size:13px;font-weight:bold;margin:12px 0 8px}input{width:100%;padding:14px;border:1px solid #dce4ee;border-radius:11px;font-size:15px}
+.big-rate{text-align:center;font-size:48px;font-weight:900;color:#168eb5;padding:15px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px #10213b10;z-index:10}
+.nav-item{border:0;background:transparent;color:#8491a4;font-size:10px;display:grid;gap:3px;justify-items:center;min-width:60px}.nav-item span{font-size:20px}.nav-item.selected{color:#168eb5;font-weight:bold}
+@media(min-width:600px){main{padding-top:32px}.action-card{min-height:140px}}

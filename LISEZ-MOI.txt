@@ -1,0 +1,27 @@
+CAP CONCOURS — PREMIÈRE VERSION TESTABLE
+
+Contenu :
+- index.html : structure des écrans
+- style.css : design responsive
+- app.js : QCM, mini-examen, résultats et stockage local
+- manifest.webmanifest : configuration installable
+- sw.js : cache hors connexion (service worker)
+
+IMPORTANT :
+Cette version est un prototype web installable (PWA), pas encore un APK Android natif.
+Pour que le mode hors connexion et l'installation fonctionnent, le site doit être publié en HTTPS.
+
+Méthode simple depuis Android :
+1. Installe un éditeur de code Android comme Acode ou TrebEdit.
+2. Décompresse cap-concours.zip dans un dossier.
+3. Ouvre et modifie les fichiers avec l'éditeur si nécessaire.
+4. Publie le contenu du dossier sur un hébergement HTTPS statique (par exemple GitHub Pages ou Netlify).
+5. Ouvre l'adresse HTTPS dans Chrome Android.
+6. Menu ⋮ > Ajouter à l'écran d'accueil / Installer l'application.
+7. Ouvre l'application une première fois avec Internet, puis vérifie le mode avion.
+
+Limites du prototype :
+- Questions fictives de démonstration, pas des sujets officiels.
+- Pas encore de comptes, serveur, synchronisation multi-appareils ou espace administrateur.
+- Les données sont stockées dans le navigateur de cet appareil. Ne pas effacer les données du site si tu veux conserver les résultats.
+- Les examens blancs sont une démonstration simple ; le chronomètre démarre à l'ouverture de l'épreuve.
