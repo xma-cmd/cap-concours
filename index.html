@@ -15,12 +15,30 @@
     <div><strong>CAP CONCOURS</strong><small>Prépare-toi. Entraîne-toi. Réussis.</small></div>
     <span id="connection" class="status">● En ligne</span>
   </header>
-
   <main>
     <section id="home" class="screen active">
       <p class="eyebrow">TON ESPACE DE PRÉPARATION</p>
       <h1>Bonjour, candidat !</h1>
       <p class="muted">Chaque question te rapproche de ton objectif.</p>
+
+      <article class="question-card account-card">
+        <h2>Mon compte candidat</h2>
+        <p id="authStatus" class="muted">Tu peux créer un compte pour retrouver tes résultats sur plusieurs appareils.</p>
+        <div id="authForms">
+          <label for="fullName">Nom complet (pour l'inscription)</label>
+          <input id="fullName" type="text" maxlength="100" placeholder="Ton nom et prénom">
+          <label for="authEmail">Adresse e-mail</label>
+          <input id="authEmail" type="email" autocomplete="email" placeholder="exemple@email.com">
+          <label for="authPassword">Mot de passe (8 caractères minimum)</label>
+          <input id="authPassword" type="password" autocomplete="current-password" minlength="8" placeholder="Ton mot de passe">
+          <div class="auth-buttons">
+            <button id="signUp" class="primary">Créer mon compte</button>
+            <button id="signIn" class="secondary">Me connecter</button>
+          </div>
+        </div>
+        <button id="signOut" class="secondary hidden">Me déconnecter</button>
+        <p id="authMessage" class="feedback" aria-live="polite"></p>
+      </article>
 
       <article class="hero-card">
         <div>
@@ -30,12 +48,10 @@
         </div>
         <div class="progress-ring"><span id="progressValue">0%</span></div>
       </article>
-
       <div class="stats">
         <article class="stat"><strong id="answeredCount">0</strong><span>Questions traitées</span></article>
         <article class="stat"><strong id="successRate">—</strong><span>Bonnes réponses</span></article>
       </div>
-
       <h2 class="section-title">Que souhaites-tu faire ?</h2>
       <div class="action-grid">
         <button class="action-card" data-go="practice"><span>🧠</span><b>Entraînement</b><small>Répondre aux QCM</small></button>
@@ -43,7 +59,7 @@
         <button class="action-card" data-go="progress"><span>📊</span><b>Mes résultats</b><small>Suivre mes progrès</small></button>
         <button class="action-card" data-go="settings"><span>🎯</span><b>Mon objectif</b><small>Choisir mon concours</small></button>
       </div>
-      <p class="offline-note">✓ Les réponses sont conservées sur ce téléphone. Les révisions de cette première version fonctionnent hors connexion.</p>
+      <p class="offline-note">✓ Les réponses restent conservées sur ce téléphone. Si tu es connecté à ton compte, les résultats sont également envoyés à ton espace CAP CONCOURS en ligne.</p>
     </section>
 
     <section id="practice" class="screen">
@@ -86,7 +102,7 @@
         <h2>Mon taux de réussite</h2>
         <div class="big-rate" id="progressRate">0%</div>
         <p class="muted">Les statistiques seront mises à jour à chaque réponse.</p>
-        <button class="secondary" id="resetProgress">Réinitialiser mes résultats</button>
+        <button class="secondary" id="resetProgress">Réinitialiser mes résultats sur ce téléphone</button>
       </article>
     </section>
 
@@ -109,6 +125,9 @@
     <button data-go="progress" class="nav-item"><span>▥</span>Résultats</button>
     <button data-go="settings" class="nav-item"><span>⚙</span>Profil</button>
   </nav>
+
+  <!-- Bibliothèque officielle Supabase. Si le réseau est indisponible, les QCM locaux restent utilisables. -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js"></script>
 </body>
 </html>
