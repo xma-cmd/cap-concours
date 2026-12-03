@@ -32,7 +32,50 @@ function finishExam(){if(!timer&&$("examQuestion").textContent==="Épreuve termi
 $("examNext").onclick=()=>{if(ei<4){ei++;examLoad();}else finishExam();};document.querySelector('[data-go="exam"]').addEventListener("click",startExam);
 function safe(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 async function history(){let box=$("historyContent");box.textContent="Chargement…";let {data,error}=await sb.from("results").select("evaluation_type,score,total_questions,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(100);if(error){box.textContent="Erreur : "+error.message;return;}if(!data.length){box.textContent="Aucun résultat en ligne pour le moment.";return;}box.innerHTML=data.map(r=>`<p class="entry"><b>${r.evaluation_type==="examen"?"Examen blanc":"QCM"} : ${r.score}/${r.total_questions}</b><br><small>${new Date(r.created_at).toLocaleString("fr-FR")}</small></p>`).join("");}
-async function admin(){let box=$("adminContent");box.textContent="Chargement…";let [p,r]=await Promise.all([sb.from("profiles").select("id,full_name"),sb.from("results").select("user_id,evaluation_type,score,total_questions,created_at").order("created_at",{ascending:false}).limit(200)]);if(p.error||r.error){box.textContent="Erreur : "+(p.error?.message||r.error?.message);return;}let names={};p.data.forEach(x=>names[x.id]=x.full_name||"Nom non renseigné");$("adminCandidateCount").textContent=p.data.length;$("adminResultCount").textContent=r.data.length;if(!r.data.length){box.textContent="Aucun résultat enregistré.";return;}box.innerHTML=r.data.map(x=>`<p class="entry"><b>${safe(names[x.user_id]||"Candidat")} : ${x.score}/${x.total_questions}</b><br><small>${x.evaluation_type==="examen"?"Examen blanc":"QCM"} · ${new Date(x.created_at).toLocaleString("fr-FR")}</small></p>`).join("");}
+async function admin(){
+  let box=$("adminContent");
+  box.textContent="Chargement…";
+
+  let [p,r]=await Promise.all([
+    sb.from("profiles").select("id,full_name,email,created_at"),
+    sb.from("results").select("user_id,evaluation_type,score,total_questions,created_at").order("created_at",{ascending:false}).limit(200)
+  ]);
+
+  if(p.error||r.error){
+    box.textContent="Erreur : "+(p.error?.message||r.error?.message);
+    return;
+  }
+
+  let names={};
+  p.data.forEach(x=>names[x.id]=x.full_name||"Nom non renseigné");
+
+  $("adminCandidateCount").textContent=p.data.length;
+  $("adminResultCount").textContent=r.data.length;
+
+  let candidates=p.data.map(x=>`
+    <div class="entry">
+      <b>${safe(x.full_name||"Nom non renseigné")}</b><br>
+      <small>E-mail : ${safe(x.email||"Non renseigné")}</small><br>
+      <small>Inscription : ${x.created_at?new Date(x.created_at).toLocaleDateString("fr-FR"):"Date inconnue"}</small>
+    </div>
+  `).join("");
+
+  let results=r.data.length?r.data.map(x=>`
+    <p class="entry">
+      <b>${safe(names[x.user_id]||"Candidat")} : ${x.score}/${x.total_questions}</b><br>
+      <small>${x.evaluation_type==="examen"?"Examen blanc":"QCM"} · ${new Date(x.created_at).toLocaleString("fr-FR")}</small>
+    </p>
+  `).join(""):"Aucun résultat enregistré.";
+
+  box.innerHTML=`
+    <h2>Liste des candidats (${p.data.length})</h2>
+    ${candidates||"Aucun candidat inscrit."}
+    <hr>
+    <h2>Résultats (${r.data.length})</h2>
+    ${results}
+  `;
+}
+
 $("saveGoal").onclick=()=>{state.goal=$("goalInput").value.trim()||"Concours professionnel";save();show("home");};$("resetProgress").onclick=()=>{if(confirm("Effacer les statistiques locales ?")){state.answered=0;state.correct=0;save();}};
 window.addEventListener("online",()=>$("connection").textContent="● En ligne");window.addEventListener("offline",()=>$("connection").textContent="● Hors ligne");
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
