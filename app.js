@@ -23,9 +23,99 @@ async function initAuth(){if(!sb){msg("Service de compte indisponible.",true);re
 async function saveResult(type,score,total,duration){if(!user||!sb)return;let {error}=await sb.from("results").insert({user_id:user.id,evaluation_type:type,score,total_questions:total,duration_seconds:duration});if(error)msg("Résultat conservé localement. Synchronisation impossible : "+error.message,true);}
 function show(id){if(id==="admin"&&role!=="admin"){show("home");msg("Accès réservé à l'administrateur.",true);return;}if(["history","admin"].includes(id)&&!user){show("home");msg("Connecte-toi d'abord.",true);return;}document.querySelectorAll(".screen").forEach(x=>x.classList.toggle("active",x.id===id));if(id==="history")history();if(id==="admin")admin();if(id==="settings")$("goalInput").value=state.goal;if(id==="practice")practice();}
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.go)));
-function practice(){let q=questions[pi%5];$("questionNumber").textContent="Question "+(pi+1);$("questionText").textContent=q.q;$("feedback").textContent="";$("nextQuestion").disabled=true;$("answers").innerHTML="";q.a.forEach((a,i)=>{let b=document.createElement("button");b.textContent=String.fromCharCode(65+i)+". "+a;b.onclick=()=>answer(i);$("answers").appendChild(b);});}
-function answer(i){let q=questions[pi%5];[...$("answers").children].forEach((b,n)=>{b.disabled=true;if(n===q.c)b.classList.add("good");if(n===i&&i!==q.c)b.classList.add("bad");});let ok=i===q.c;state.answered++;if(ok){state.correct++;ps++;}save();$("feedback").textContent=(ok?"Bonne réponse ! ":"Incorrect. ")+q.e;$("nextQuestion").disabled=false;saveResult("qcm",ok?1:0,1,0);}
-$("nextQuestion").onclick=()=>{pi++;practice();};
+
+let qcmAnswers = [];
+let qcmIndex = 0;
+let qcmFinished = false;
+
+function practice(){
+  qcmIndex = 0;
+  qcmAnswers = [];
+  qcmFinished = false;
+  loadQcmQuestion();
+}
+
+function loadQcmQuestion(){
+  if(qcmIndex >= questions.length){
+    finishQcm();
+    return;
+  }
+
+  let q = questions[qcmIndex];
+  $("questionNumber").textContent = "Question " + (qcmIndex + 1) + " / " + questions.length;
+  $("questionText").textContent = q.q;
+  $("feedback").textContent = "";
+  $("answers").innerHTML = "";
+  $("nextQuestion").disabled = true;
+  $("nextQuestion").textContent = qcmIndex === questions.length - 1 ? "Terminer le QCM" : "Question suivante";
+
+  q.a.forEach((a,i)=>{
+    let b = document.createElement("button");
+    b.textContent = String.fromCharCode(65+i) + ". " + a;
+    b.onclick = ()=>answer(i);
+    $("answers").appendChild(b);
+  });
+}
+
+function answer(i){
+  if(qcmAnswers[qcmIndex] !== undefined || qcmFinished) return;
+
+  qcmAnswers[qcmIndex] = i;
+
+  [...$("answers").children].forEach((b,n)=>{
+    b.disabled = true;
+    if(n === i) b.classList.add("chosen");
+  });
+
+  $("nextQuestion").disabled = false;
+}
+
+function finishQcm(){
+  if(qcmFinished) return;
+  qcmFinished = true;
+
+  let score = 0;
+  let details = "";
+
+  questions.forEach((q,i)=>{
+    let correct = qcmAnswers[i] === q.c;
+    if(correct) score++;
+
+    details += "\n\nQuestion " + (i+1) + " : " + (correct ? "Bonne réponse" : "Incorrect") +
+      "\nBonne réponse : " + q.a[q.c] +
+      "\nExplication : " + q.e;
+  });
+
+  state.answered += questions.length;
+  state.correct += score;
+  save();
+
+  $("questionNumber").textContent = "QCM terminé";
+  $("questionText").textContent = "Ton résultat : " + score + " / " + questions.length;
+  $("answers").innerHTML = "";
+  $("feedback").textContent = details;
+  $("feedback").style.whiteSpace = "pre-line";
+  $("nextQuestion").textContent = "Retour à l'accueil";
+  $("nextQuestion").disabled = false;
+
+  saveResult("qcm", score, questions.length, 0);
+}
+
+$("nextQuestion").onclick = ()=>{
+  if(qcmFinished){
+    show("home");
+    return;
+  }
+
+  if(qcmAnswers[qcmIndex] === undefined) return;
+
+  if(qcmIndex === questions.length - 1){
+    finishQcm();
+  }else{
+    qcmIndex++;
+    loadQcmQuestion();
+  }
+};
 function examLoad(){let q=questions[ei];$("examCounter").textContent=`Question ${ei+1} / 5`;$("examQuestion").textContent=q.q;$("examAnswers").innerHTML="";$("examNext").disabled=true;q.a.forEach((a,i)=>{let b=document.createElement("button");b.textContent=String.fromCharCode(65+i)+". "+a;b.onclick=()=>{ea[ei]=i;[...$("examAnswers").children].forEach(x=>x.classList.remove("chosen"));b.classList.add("chosen");$("examNext").disabled=false;};$("examAnswers").appendChild(b);});$("examNext").textContent=ei===4?"Terminer":"Suivant";}
 function startExam(){ei=0;ea=[];seconds=300;$("examResult").textContent="";examLoad();clearInterval(timer);timer=setInterval(()=>{seconds--;$("examTimer").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");if(seconds<=0)finishExam();},1000);}
 function finishExam(){if(!timer&&$("examQuestion").textContent==="Épreuve terminée !")return;clearInterval(timer);timer=null;let score=questions.filter((q,i)=>ea[i]===q.c).length;state.answered+=5;state.correct+=score;save();$("examQuestion").textContent="Épreuve terminée !";$("examAnswers").innerHTML="";$("examResult").textContent=`Résultat : ${score} / 5`; $("examNext").disabled=true;saveResult("examen",score,5,300-seconds);}
