@@ -229,7 +229,14 @@ async function loadProgress(){
       : p.pct >= 50 ? "#f59e0b"
       : "#dc2626";
 
-    return `<circle cx="${p.x}" cy="${p.y}" r="6" fill="${color}"/>`;
+    return `
+      <circle cx="${p.x}" cy="${p.y}" r="6" fill="${color}"/>
+      <text x="${p.x}" y="${p.y-12}"
+        text-anchor="middle"
+        font-size="11"
+        font-weight="bold"
+        fill="currentColor">${p.pct}%</text>
+    `;
   }).join("");
 
   const lines = points.slice(1).map((p,i)=>
