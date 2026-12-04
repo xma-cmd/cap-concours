@@ -21,7 +21,7 @@ async function signOut(){let {error}=await sb.auth.signOut();if(error)return msg
 $("signUp").onclick=signUp;$("signIn").onclick=signIn;$("signOut").onclick=signOut;
 async function initAuth(){if(!sb){msg("Service de compte indisponible.",true);return;}let {data}=await sb.auth.getSession();user=data.session?.user||null;authUI();if(user)await getRole();sb.auth.onAuthStateChange((_e,s)=>{user=s?.user||null;role="candidate";authUI();if(user)setTimeout(getRole,0);});}
 async function saveResult(type,score,total,duration){if(!user||!sb)return;let {error}=await sb.from("results").insert({user_id:user.id,evaluation_type:type,score,total_questions:total,duration_seconds:duration});if(error)msg("Résultat conservé localement. Synchronisation impossible : "+error.message,true);}
-function show(id){if(id==="admin"&&role!=="admin"){show("home");msg("Accès réservé à l'administrateur.",true);return;}if(["history","admin"].includes(id)&&!user){show("home");msg("Connecte-toi d'abord.",true);return;}document.querySelectorAll(".screen").forEach(x=>x.classList.toggle("active",x.id===id));if(id==="history")history();if(id==="admin")admin();if(id==="settings")$("goalInput").value=state.goal;if(id==="practice")practice();}
+function show(id){if(id==="admin"&&role!=="admin"){show("home");msg("Accès réservé à l'administrateur.",true);return;}if(["history","admin"].includes(id)&&!user){show("home");msg("Connecte-toi d'abord.",true);return;}document.querySelectorAll(".screen").forEach(x=>x.classList.toggle("active",x.id===id));if(id==="history")history();if(id==="progress")loadProgress();if(id==="admin")admin();if(id==="settings")$("goalInput").value=state.goal;if(id==="practice")practice();}
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.go)));
 
 let qcmAnswers = [];
@@ -121,6 +121,94 @@ function startExam(){ei=0;ea=[];seconds=300;$("examResult").textContent="";examL
 function finishExam(){if(!timer&&$("examQuestion").textContent==="Épreuve terminée !")return;clearInterval(timer);timer=null;let score=questions.filter((q,i)=>ea[i]===q.c).length;state.answered+=5;state.correct+=score;save();$("examQuestion").textContent="Épreuve terminée !";$("examAnswers").innerHTML="";$("examResult").textContent=`Résultat : ${score} / 5`; $("examNext").disabled=true;saveResult("examen",score,5,300-seconds);}
 $("examNext").onclick=()=>{if(ei<4){ei++;examLoad();}else finishExam();};document.querySelector('[data-go="exam"]').addEventListener("click",startExam);
 function safe(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function loadProgress(){
+  const fields = {
+    tests: $("progressTests"),
+    average: $("progressAverage"),
+    best: $("progressBest"),
+    answered: $("progressAnswered"),
+    correct: $("progressCorrect"),
+    rate: $("progressRate"),
+    byType: $("progressByType"),
+    recent: $("progressRecent"),
+    timeline: $("progressTimeline")
+  };
+
+  if(!user || !sb){
+    fields.byType.textContent = "Connecte-toi pour consulter tes performances.";
+    return;
+  }
+
+  fields.byType.textContent = "Chargement...";
+  fields.recent.textContent = "Chargement...";
+  fields.timeline.textContent = "Chargement...";
+
+  const {data,error} = await sb
+    .from("results")
+    .select("evaluation_type,score,total_questions,created_at")
+    .eq("user_id",user.id)
+    .order("created_at",{ascending:false})
+    .limit(100);
+
+  if(error){
+    fields.byType.textContent = "Erreur : " + error.message;
+    return;
+  }
+
+  if(!data.length){
+    fields.tests.textContent = "0";
+    fields.average.textContent = "—";
+    fields.best.textContent = "—";
+    fields.answered.textContent = "0";
+    fields.correct.textContent = "0";
+    fields.rate.textContent = "0%";
+    fields.byType.textContent = "Aucun test effectué.";
+    fields.recent.textContent = "Aucun résultat récent.";
+    fields.timeline.textContent = "Ton évolution apparaîtra ici après tes tests.";
+    return;
+  }
+
+  const totalTests = data.length;
+  const totalQuestions = data.reduce((s,r)=>s+Number(r.total_questions||0),0);
+  const totalCorrect = data.reduce((s,r)=>s+Number(r.score||0),0);
+  const rate = totalQuestions ? Math.round(totalCorrect/totalQuestions*100) : 0;
+
+  const percentages = data.map(r=>r.total_questions ? r.score/r.total_questions*100 : 0);
+  const average = Math.round(percentages.reduce((a,b)=>a+b,0)/totalTests);
+  const bestIndex = percentages.indexOf(Math.max(...percentages));
+
+  fields.tests.textContent = totalTests;
+  fields.average.textContent = average + "%";
+  fields.best.textContent = data[bestIndex].score + "/" + data[bestIndex].total_questions;
+  fields.answered.textContent = totalQuestions;
+  fields.correct.textContent = totalCorrect;
+  fields.rate.textContent = rate + "%";
+
+  const groups = {};
+  data.forEach(r=>{
+    const type = r.evaluation_type || "autre";
+    if(!groups[type]) groups[type] = {score:0,total:0,count:0};
+    groups[type].score += Number(r.score||0);
+    groups[type].total += Number(r.total_questions||0);
+    groups[type].count++;
+  });
+
+  fields.byType.innerHTML = Object.entries(groups).map(([type,g])=>{
+    const label = type==="examen" ? "Examens blancs" : type==="qcm" ? "QCM" : safe(type);
+    const pct = g.total ? Math.round(g.score/g.total*100) : 0;
+    return "<p><b>"+label+"</b><br>"+g.count+" test(s) · "+g.score+"/"+g.total+" · "+pct+"% de réussite</p>";
+  }).join("");
+
+  fields.recent.innerHTML = data.slice(0,5).map(r=>{
+    const label = r.evaluation_type==="examen" ? "Examen blanc" : "QCM";
+    return "<p>"+label+" : <b>"+r.score+"/"+r.total_questions+"</b><br><small>"+new Date(r.created_at).toLocaleString("fr-FR")+"</small></p>";
+  }).join("");
+
+  fields.timeline.innerHTML = data.slice(0,10).reverse().map(r=>{
+    const pct = r.total_questions ? Math.round(r.score/r.total_questions*100) : 0;
+    return "<p>"+new Date(r.created_at).toLocaleDateString("fr-FR")+" : <b>"+pct+"%</b></p>";
+  }).join("");
+}
 async function history(){let box=$("historyContent");box.textContent="Chargement…";let {data,error}=await sb.from("results").select("evaluation_type,score,total_questions,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(100);if(error){box.textContent="Erreur : "+error.message;return;}if(!data.length){box.textContent="Aucun résultat en ligne pour le moment.";return;}box.innerHTML=data.map(r=>`<p class="entry"><b>${r.evaluation_type==="examen"?"Examen blanc":"QCM"} : ${r.score}/${r.total_questions}</b><br><small>${new Date(r.created_at).toLocaleString("fr-FR")}</small></p>`).join("");}
 async function admin(){
   let box=$("adminContent");
