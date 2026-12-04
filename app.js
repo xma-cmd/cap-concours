@@ -208,6 +208,39 @@ async function loadProgress(){
     const pct = r.total_questions ? Math.round(r.score/r.total_questions*100) : 0;
     return "<p>"+new Date(r.created_at).toLocaleDateString("fr-FR")+" : <b>"+pct+"%</b></p>";
   }).join("");
+    const chartData = data.slice(0,10).reverse();
+
+  const points = chartData.map((r,i)=>{
+    const pct = r.total_questions
+      ? Math.round(r.score/r.total_questions*100)
+      : 0;
+
+    const x = chartData.length > 1
+      ? 30 + i * (340 / (chartData.length - 1))
+      : 200;
+
+    const y = 150 - pct * 1.3;
+
+    return {x,y,pct};
+  });
+
+  const circles = points.map(p=>
+    `<circle cx="${p.x}" cy="${p.y}" r="5" fill="#06b6d4"/>`
+  ).join("");
+
+  const lines = points.slice(1).map((p,i)=>
+    `<line x1="${points[i].x}" y1="${points[i].y}" x2="${p.x}" y2="${p.y}" stroke="#06b6d4" stroke-width="3"/>`
+  ).join("");
+
+  $("progressChart").innerHTML = `
+    <svg viewBox="0 0 400 180" width="100%" role="img" aria-label="Évolution des scores">
+      <line x1="30" y1="20" x2="30" y2="150" stroke="currentColor" opacity=".3"/>
+      <line x1="30" y1="150" x2="370" y2="150" stroke="currentColor" opacity=".3"/>
+      ${lines}
+      ${circles}
+    </svg>
+    <p class="muted">Les 10 derniers tests · Scores en pourcentage</p>
+  `;
 }
 async function history(){let box=$("historyContent");box.textContent="Chargement…";let {data,error}=await sb.from("results").select("evaluation_type,score,total_questions,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(100);if(error){box.textContent="Erreur : "+error.message;return;}if(!data.length){box.textContent="Aucun résultat en ligne pour le moment.";return;}box.innerHTML=data.map(r=>`<p class="entry"><b>${r.evaluation_type==="examen"?"Examen blanc":"QCM"} : ${r.score}/${r.total_questions}</b><br><small>${new Date(r.created_at).toLocaleString("fr-FR")}</small></p>`).join("");}
 async function admin(){
