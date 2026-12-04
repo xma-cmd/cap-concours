@@ -5,7 +5,50 @@
 <div class="grid"><button data-go="practice">🧠 Entraînement</button><button data-go="exam">⏱️ Examen blanc</button><button data-go="progress">📊 Mes résultats</button><button data-go="settings">🎯 Mon objectif</button></div></section>
 <section id="practice" class="screen"><button class="back" data-go="home">← Accueil</button><h1>Entraînement</h1><p id="questionNumber"></p><h2 id="questionText"></h2><div id="answers"></div><p id="feedback"></p><button id="nextQuestion" disabled>Question suivante</button></section>
 <section id="exam" class="screen"><button class="back" data-go="home">← Accueil</button><h1>Examen blanc</h1><p id="examCounter"></p><p id="examTimer">05:00</p><h2 id="examQuestion"></h2><div id="examAnswers"></div><button id="examNext" disabled>Suivant</button><p id="examResult"></p></section>
-<section id="progress" class="screen"><button class="back" data-go="home">← Accueil</button><h1>Mes résultats</h1><div class="card">Questions : <b id="progressAnswered">0</b><br>Bonnes réponses : <b id="progressCorrect">0</b><br>Taux : <b id="progressRate">0%</b></div><button id="resetProgress">Réinitialiser les résultats locaux</button></section>
+<section id="progress" class="screen">
+  <button class="back" data-go="home">← Accueil</button>
+  <h1>Ma progression</h1>
+  <p class="muted">Suis ton évolution et mesure tes performances.</p>
+
+  <div class="stats">
+    <div class="card">
+      <strong id="progressTests">0</strong>
+      <small>Tests effectués</small>
+    </div>
+    <div class="card">
+      <strong id="progressAverage">—</strong>
+      <small>Score moyen</small>
+    </div>
+    <div class="card">
+      <strong id="progressBest">—</strong>
+      <small>Meilleur score</small>
+    </div>
+  </div>
+
+  <article class="card">
+    <h2>Vue générale</h2>
+    Questions traitées : <b id="progressAnswered">0</b><br>
+    Bonnes réponses : <b id="progressCorrect">0</b><br>
+    Taux de réussite : <b id="progressRate">0%</b>
+  </article>
+
+  <article class="card">
+    <h2>Performances par type de test</h2>
+    <div id="progressByType">Chargement des performances...</div>
+  </article>
+
+  <article class="card">
+    <h2>Mes résultats récents</h2>
+    <div id="progressRecent">Chargement des résultats...</div>
+  </article>
+
+  <article class="card">
+    <h2>Mon évolution</h2>
+    <div id="progressTimeline">Chargement de ton évolution...</div>
+  </article>
+
+  <button id="resetProgress">Réinitialiser les résultats locaux</button>
+</section>
 <section id="history" class="screen"><button class="back" data-go="home">← Accueil</button><h1>Mon historique en ligne</h1><p class="muted">Seuls tes résultats personnels sont affichés.</p><div id="historyContent" class="card">Chargement…</div></section>
 <section id="admin" class="screen"><button class="back" data-go="home">← Accueil</button><h1>Espace administrateur</h1><div class="stats"><div class="card"><b id="adminCandidateCount">—</b><small>Candidats</small></div><div class="card"><b id="adminResultCount">—</b><small>Résultats affichés</small></div></div><div id="adminContent" class="card">Chargement…</div></section>
 <section id="settings" class="screen"><button class="back" data-go="home">← Accueil</button><h1>Mon objectif</h1><input id="goalInput" placeholder="Nom du concours"><button id="saveGoal">Enregistrer</button></section></main>
