@@ -224,9 +224,13 @@ async function loadProgress(){
     return {x,y,pct};
   });
 
-  const circles = points.map(p=>
-    `<circle cx="${p.x}" cy="${p.y}" r="5" fill="#06b6d4"/>`
-  ).join("");
+  const circles = points.map(p=>{
+    const color = p.pct >= 80 ? "#16a34a"
+      : p.pct >= 50 ? "#f59e0b"
+      : "#dc2626";
+
+    return `<circle cx="${p.x}" cy="${p.y}" r="6" fill="${color}"/>`;
+  }).join("");
 
   const lines = points.slice(1).map((p,i)=>
     `<line x1="${points[i].x}" y1="${points[i].y}" x2="${p.x}" y2="${p.y}" stroke="#06b6d4" stroke-width="3"/>`
