@@ -21,7 +21,119 @@ async function signOut(){let {error}=await sb.auth.signOut();if(error)return msg
 $("signUp").onclick=signUp;$("signIn").onclick=signIn;$("signOut").onclick=signOut;
 async function initAuth(){if(!sb){msg("Service de compte indisponible.",true);return;}let {data}=await sb.auth.getSession();user=data.session?.user||null;authUI();if(user)await getRole();sb.auth.onAuthStateChange((_e,s)=>{user=s?.user||null;role="candidate";authUI();if(user)setTimeout(getRole,0);});}
 async function saveResult(type,score,total,duration){if(!user||!sb)return;let {error}=await sb.from("results").insert({user_id:user.id,evaluation_type:type,score,total_questions:total,duration_seconds:duration});if(error)msg("Résultat conservé localement. Synchronisation impossible : "+error.message,true);}
-function show(id){if(id==="admin"&&role!=="admin"){show("home");msg("Accès réservé à l'administrateur.",true);return;}if(["history","admin"].includes(id)&&!user){show("home");msg("Connecte-toi d'abord.",true);return;}document.querySelectorAll(".screen").forEach(x=>x.classList.toggle("active",x.id===id));if(id==="history")history();if(id==="progress")loadProgress();if(id==="admin")admin();if(id==="settings")$("goalInput").value=state.goal;if(id==="practice")practice();}
+
+async function loadCatalog(){
+  const list = $("contestList");
+  const subjects = $("subjectList");
+  const chapters = $("chapterList");
+
+  subjects.innerHTML = "";
+  chapters.innerHTML = "";
+  list.innerHTML = "Chargement des concours...";
+
+  const {data, error} = await sb
+    .from("contests")
+    .select("id, title, description")
+    .eq("is_active", true)
+    .order("sort_order");
+
+  if(error){
+    list.textContent = "Erreur de chargement : " + error.message;
+    return;
+  }
+
+  if(!data || !data.length){
+    list.textContent = "Aucun concours disponible.";
+    return;
+  }
+
+  list.innerHTML = data.map(c => `
+    <article class="card">
+      <h3>${safe(c.title)}</h3>
+      <p>${safe(c.description)}</p>
+      <button data-contest-id="${c.id}">
+        Voir les matières
+      </button>
+    </article>
+  `).join("");
+
+  list.querySelectorAll("[data-contest-id]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      loadSubjects(btn.dataset.contestId);
+    });
+  });
+}
+
+async function loadSubjects(contestId){
+  const list = $("subjectList");
+  const chapters = $("chapterList");
+
+  chapters.innerHTML = "";
+  list.innerHTML = "Chargement des matières...";
+
+  const {data, error} = await sb
+    .from("subjects")
+    .select("id, title, description, coefficient, duration_minutes")
+    .eq("contest_id", contestId)
+    .order("sort_order");
+
+  if(error){
+    list.textContent = "Erreur : " + error.message;
+    return;
+  }
+
+  if(!data || !data.length){
+    list.textContent = "Aucune matière disponible.";
+    return;
+  }
+
+  list.innerHTML = "<h2>Les matières</h2>" + data.map(s => `
+    <article class="card">
+      <h3>${safe(s.title)}</h3>
+      <p>${safe(s.description)}</p>
+      <p>Coefficient : ${s.coefficient} | Durée : ${s.duration_minutes} min</p>
+      <button data-subject-id="${s.id}">
+        Voir les chapitres
+      </button>
+    </article>
+  `).join("");
+
+  list.querySelectorAll("[data-subject-id]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      loadChapters(btn.dataset.subjectId);
+    });
+  });
+}
+
+async function loadChapters(subjectId){
+  const list = $("chapterList");
+  list.innerHTML = "Chargement des chapitres...";
+
+  const {data, error} = await sb
+    .from("chapters")
+    .select("id, title, description")
+    .eq("subject_id", subjectId)
+    .order("sort_order");
+
+  if(error){
+    list.textContent = "Erreur : " + error.message;
+    return;
+  }
+
+  if(!data || !data.length){
+    list.textContent = "Aucun chapitre disponible.";
+    return;
+  }
+
+  list.innerHTML = "<h2>Les chapitres</h2>" + data.map(ch => `
+    <article class="card">
+      <h3>${safe(ch.title)}</h3>
+      <p>${safe(ch.description)}</p>
+    </article>
+  `).join("");
+}
+
+function show(id){if(id==="admin"&&role!=="admin"){show("home");msg("Accès réservé à l'administrateur.",true);return;}if(["history","admin"].includes(id)&&!user){show("home");msg("Connecte-toi d'abord.",true);return;}document.querySelectorAll(".screen").forEach(x=>x.classList.toggle("active",x.id===id));if(id==="history")history();if(id==="catalog")loadCatalog();if(id==="progress")loadProgress();if(id==="admin")admin();if(id==="settings")$("goalInput").value=state.goal;if(id==="practice")practice();}
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.go)));
 
 let qcmAnswers = [];
