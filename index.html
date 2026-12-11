@@ -72,4 +72,17 @@
 <section id="history" class="screen"><button class="back" data-go="home">← Accueil</button><h1>Mon historique en ligne</h1><p class="muted">Seuls tes résultats personnels sont affichés.</p><div id="historyContent" class="card">Chargement…</div></section>
 <section id="admin" class="screen"><button class="back" data-go="home">← Accueil</button><h1>Espace administrateur</h1><div class="stats"><div class="card"><b id="adminCandidateCount">—</b><small>Candidats</small></div><div class="card"><b id="adminResultCount">—</b><small>Résultats affichés</small></div></div><div id="adminContent" class="card">Chargement…</div></section>
 <section id="settings" class="screen"><button class="back" data-go="home">← Accueil</button><h1>Mon objectif</h1><input id="goalInput" placeholder="Nom du concours"><button id="saveGoal">Enregistrer</button></section></main>
-<nav><button data-go="home">Accueil</button><button data-go="practice">Réviser</button><button data-go="catalog">Concours professionnels</button><button data-go="progress">Résultats</button><button data-go="settings">Profil</button></nav><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js"></script></body></html>
+<nav>
+  <details class="nav-menu">
+    <summary>☰ MENU</summary>
+    <div class="nav-menu-items">
+      <button data-go="home">Accueil</button>
+      <button data-go="catalog">Concours professionnels</button>
+      <button data-go="practice">Entraînement</button>
+      <button data-go="exam">Examen blanc</button>
+      <button data-go="progress">Mes résultats</button>
+      <button data-go="history">Mon historique</button>
+      <button data-go="settings">Mon profil</button>
+    </div>
+  </details>
+</nav><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="app.js"></script></body></html>
