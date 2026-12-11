@@ -87,16 +87,21 @@ async function loadSubjects(contestId){
     return;
   }
 
-  list.innerHTML = "<h2>Les matières</h2>" + data.map(s => `
-    <article class="card">
-      <h3>${safe(s.title)}</h3>
-      <p>${safe(s.description)}</p>
-      <p>Coefficient : ${s.coefficient} | Durée : ${s.duration_minutes} min</p>
-      <button data-subject-id="${s.id}">
-        Voir les chapitres
-      </button>
-    </article>
-  `).join("");
+  list.innerHTML = `
+    <h2>Choisis une matière</h2>
+    ${data.map(s => `
+      <details class="card subject-menu">
+        <summary>
+          <strong>${safe(s.title)}</strong>
+          <small>Coefficient ${s.coefficient} · ${s.duration_minutes} min</small>
+        </summary>
+        <p>${safe(s.description)}</p>
+        <button data-subject-id="${s.id}">
+          Voir les chapitres
+        </button>
+      </details>
+    `).join("")}
+  `;
 
   list.querySelectorAll("[data-subject-id]").forEach(btn => {
     btn.addEventListener("click", () => {
