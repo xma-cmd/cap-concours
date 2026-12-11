@@ -56,3 +56,19 @@ nav{justify-content:center;padding:10px}
 .subject-menu[open]{
   border:1px solid #39c7e8;
 }
+.chapter-menu summary{
+  cursor:pointer;
+  padding:5px;
+  color:#18365d;
+  font-size:15px;
+}
+
+.chapter-menu[open]{
+  border:1px solid #39c7e8;
+}
+
+.chapter-menu p{
+  color:#718096;
+  font-size:13px;
+  line-height:1.6;
+}
