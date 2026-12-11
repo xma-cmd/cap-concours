@@ -102,3 +102,27 @@ nav{
 .nav-menu:not([open]) .nav-menu-items{
   display:none;
 }
+.course-section{
+  background:#f5f8fc;
+  border-radius:12px;
+  padding:13px;
+  margin:12px 0;
+}
+.course-section summary{
+  cursor:pointer;
+  color:#18365d;
+  font-weight:bold;
+}
+.course-section[open]{
+  border:1px solid #39c7e8;
+}
+.course-text{
+  white-space:pre-line;
+  color:#34445b;
+  font-size:14px;
+  line-height:1.8;
+  margin-top:12px;
+}
+.course-card>h2{
+  color:#168eb5;
+}
