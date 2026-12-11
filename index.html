@@ -1,5 +1,18 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101d35"><title>CAP CONCOURS</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"></head><body>
 <header class="topbar"><b>CC</b><div><strong>CAP CONCOURS</strong><small>Prépare-toi. Entraîne-toi. Réussis.</small></div><span id="connection">● En ligne</span></header><main>
+  
+<!-- CATALOGUE DES CONCOURS -->
+<section id="catalog" class="screen">
+  <button class="back" data-go="home">← Accueil</button>
+  <h1>Concours professionnels</h1>
+  <p>Choisis ton concours pour commencer ta préparation.</p>
+  <div id="contestList">
+    <p>Chargement des concours...</p>
+  </div>
+  <div id="subjectList"></div>
+  <div id="chapterList"></div>
+</section>
+  
 <section id="home" class="screen active"><p class="eyebrow">TON ESPACE DE PRÉPARATION</p><h1>Bonjour, candidat !</h1><article class="card"><h2>Mon compte candidat</h2><p id="authStatus">Crée un compte ou connecte-toi.</p><div id="authForms"><label>Nom complet<input id="fullName" placeholder="Ton nom et prénom"></label><label>E-mail<input id="authEmail" type="email"></label><label>Mot de passe<input id="authPassword" type="password" minlength="8"></label><button id="signUp">Créer mon compte</button><button id="signIn">Me connecter</button></div><div id="accountActions" class="hidden"><button data-go="history">Mon historique en ligne</button><button id="adminAccess" data-go="admin" class="hidden">Espace administrateur</button><button id="signOut">Me déconnecter</button></div><p id="authMessage"></p></article>
 <div class="hero"><div><small>MON OBJECTIF</small><h2 id="goalName">Concours professionnel</h2></div><strong id="progressValue">0%</strong></div><div class="stats"><div class="card"><strong id="answeredCount">0</strong><small>Questions traitées</small></div><div class="card"><strong id="successRate">—</strong><small>Bonnes réponses</small></div></div>
 <div class="grid"><button data-go="practice">🧠 Entraînement</button><button data-go="exam">⏱️ Examen blanc</button><button data-go="progress">📊 Mes résultats</button><button data-go="settings">🎯 Mon objectif</button></div></section>
