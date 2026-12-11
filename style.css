@@ -39,3 +39,20 @@ nav{justify-content:center;padding:10px}
 .nav-menu summary::-webkit-details-marker{display:none}
 .nav-menu-items{position:absolute;bottom:55px;left:0;width:100%;background:white;border-radius:14px;padding:10px;box-shadow:0 4px 20px #10213b25;display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .nav-menu-items button{margin:0;min-height:45px;background:#f0f5fa;color:#18365d;font-size:12px}
+.subject-menu summary{
+  cursor:pointer;
+  padding:5px;
+  color:#18365d;
+  font-size:15px;
+}
+
+.subject-menu summary small{
+  display:block;
+  color:#718096;
+  margin-top:7px;
+  font-weight:normal;
+}
+
+.subject-menu[open]{
+  border:1px solid #39c7e8;
+}
