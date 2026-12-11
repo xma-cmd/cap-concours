@@ -153,6 +153,7 @@ async function loadChapters(subjectId){
   });
 }
 
+
 async function loadCourse(chapterId, subjectId){
   const list = $("chapterList");
   list.innerHTML = "Chargement du cours...";
@@ -175,31 +176,41 @@ async function loadCourse(chapterId, subjectId){
 
   list.innerHTML = `
     <button id="backChapters">← Retour aux chapitres</button>
-    <article class="card">
+
+    <article class="card course-card">
       <h2>Introduction</h2>
       <p>${safe(data.introduction)}</p>
 
-      <h2>Cours détaillé</h2>
-      <p style="white-space:pre-line">${safe(data.content)}</p>
+      <details class="course-section" open>
+        <summary>📖 Cours détaillé</summary>
+        <p class="course-text">${safe(data.content)}</p>
+      </details>
 
-      <h2>À retenir</h2>
-      <p style="white-space:pre-line">${safe(data.key_points)}</p>
+      <details class="course-section">
+        <summary>⭐ À retenir</summary>
+        <p class="course-text">${safe(data.key_points)}</p>
+      </details>
 
-      <h2>Exemples pratiques</h2>
+      <details class="course-section">
+        <summary>📝 Exemples pratiques</summary>
+        <p class="course-text">${safe(data.examples)}</p>
+      </details>
+
       <button id="startChapterQuiz">
-  Faire le QCM du chapitre
-</button>
-      <p style="white-space:pre-line">${safe(data.examples)}</p>
+        Faire le QCM du chapitre
+      </button>
     </article>
   `;
 
   $("backChapters").addEventListener("click", () => {
     loadChapters(subjectId);
   });
+
   $("startChapterQuiz").addEventListener("click", () => {
-  loadChapterQuiz(chapterId);
-});
+    loadChapterQuiz(chapterId);
+  });
 }
+
 async function loadChapterQuiz(chapterId){
   const list = $("chapterList");
   list.innerHTML = "Chargement du QCM...";
