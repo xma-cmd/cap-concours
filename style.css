@@ -33,3 +33,9 @@ nav button{background:#f0f5fa;color:#18365d;font-size:12px;padding:12px 13px;fle
 .entry{border-bottom:1px solid #e5ebf2;padding:10px 0}
 .entry small,.muted{color:#718096}
 .muted{font-size:13px}
+nav{justify-content:center;padding:10px}
+.nav-menu{position:relative;width:100%;max-width:420px}
+.nav-menu summary{list-style:none;background:#101d35;color:white;border-radius:12px;padding:14px;text-align:center;font-weight:bold;cursor:pointer}
+.nav-menu summary::-webkit-details-marker{display:none}
+.nav-menu-items{position:absolute;bottom:55px;left:0;width:100%;background:white;border-radius:14px;padding:10px;box-shadow:0 4px 20px #10213b25;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.nav-menu-items button{margin:0;min-height:45px;background:#f0f5fa;color:#18365d;font-size:12px}
