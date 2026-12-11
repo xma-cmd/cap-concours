@@ -110,6 +110,7 @@ async function loadSubjects(contestId){
   });
 }
 
+
 async function loadChapters(subjectId){
   const list = $("chapterList");
   list.innerHTML = "Chargement des chapitres...";
@@ -130,15 +131,20 @@ async function loadChapters(subjectId){
     return;
   }
 
-  list.innerHTML = "<h2>Les chapitres</h2>" + data.map(ch => `
-    <article class="card">
-      <h3>${safe(ch.title)}</h3>
-      <p>${safe(ch.description)}</p>
-      <button data-chapter-id="${ch.id}">
-        Ouvrir le cours
-      </button>
-    </article>
-  `).join("");
+  list.innerHTML = `
+    <h2>Les chapitres</h2>
+    ${data.map(ch => `
+      <details class="card chapter-menu">
+        <summary>
+          <strong>${safe(ch.title)}</strong>
+        </summary>
+        <p>${safe(ch.description)}</p>
+        <button data-chapter-id="${ch.id}">
+          Ouvrir le cours
+        </button>
+      </details>
+    `).join("")}
+  `;
 
   list.querySelectorAll("[data-chapter-id]").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -146,6 +152,7 @@ async function loadChapters(subjectId){
     });
   });
 }
+
 async function loadCourse(chapterId, subjectId){
   const list = $("chapterList");
   list.innerHTML = "Chargement du cours...";
