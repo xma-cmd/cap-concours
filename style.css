@@ -86,3 +86,19 @@ nav{
   display:grid;
   z-index:1001;
 }
+.nav-menu-items{
+  position:fixed !important;
+  bottom:75px !important;
+  left:10px !important;
+  right:10px !important;
+  width:auto !important;
+  max-width:420px;
+  margin:auto;
+  background:white;
+  z-index:9999;
+  box-shadow:0 4px 20px #10213b40;
+}
+
+.nav-menu:not([open]) .nav-menu-items{
+  display:none;
+}
