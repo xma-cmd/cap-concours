@@ -174,6 +174,9 @@ async function loadCourse(chapterId, subjectId){
       <p style="white-space:pre-line">${safe(data.key_points)}</p>
 
       <h2>Exemples pratiques</h2>
+      <button id="startChapterQuiz">
+  Faire le QCM du chapitre
+</button>
       <p style="white-space:pre-line">${safe(data.examples)}</p>
     </article>
   `;
@@ -181,6 +184,88 @@ async function loadCourse(chapterId, subjectId){
   $("backChapters").addEventListener("click", () => {
     loadChapters(subjectId);
   });
+  $("startChapterQuiz").addEventListener("click", () => {
+  loadChapterQuiz(chapterId);
+});
+}
+async function loadChapterQuiz(chapterId){
+  const list = $("chapterList");
+  list.innerHTML = "Chargement du QCM...";
+
+  const {data, error} = await sb
+    .from("chapter_questions")
+    .select("*")
+    .eq("chapter_id", chapterId);
+
+  if(error){
+    list.textContent = "Erreur : " + error.message;
+    return;
+  }
+
+  if(!data || !data.length){
+    list.textContent = "Aucune question disponible.";
+    return;
+  }
+
+  let score = 0;
+  let index = 0;
+
+  function showQuestion(){
+    const q = data[index];
+
+    list.innerHTML = `
+      <h2>QCM du chapitre</h2>
+      <p>Question ${index + 1} sur ${data.length}</p>
+      <article class="card">
+        <h3>${safe(q.question)}</h3>
+        ${["A","B","C","D"].map(letter => `
+          <button data-answer="${letter}">
+            ${letter}. ${safe(q["option_" + letter.toLowerCase()])}
+          </button>
+        `).join("")}
+      </article>
+    `;
+
+    list.querySelectorAll("[data-answer]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const answer = btn.dataset.answer;
+        const correct = answer === q.correct_answer;
+
+        if(correct) score++;
+
+        list.innerHTML += `
+          <p>${correct ? "Bonne réponse !" : "Mauvaise réponse."}</p>
+          <p>Bonne réponse : ${q.correct_answer}</p>
+          <p>${safe(q.explanation)}</p>
+          <button id="nextQuestion">
+            ${index + 1 === data.length ? "Voir mon résultat" : "Question suivante"}
+          </button>
+        `;
+
+        list.querySelectorAll("[data-answer]").forEach(b => b.disabled = true);
+
+        $("nextQuestion").addEventListener("click", () => {
+          index++;
+          if(index < data.length){
+            showQuestion();
+          } else {
+            list.innerHTML = `
+              <h2>Résultat du QCM</h2>
+              <p>Score : ${score} / ${data.length}</p>
+              <button id="restartQuiz">Recommencer</button>
+            `;
+            $("restartQuiz").addEventListener("click", () => {
+              score = 0;
+              index = 0;
+              showQuestion();
+            });
+          }
+        });
+      });
+    });
+  }
+
+  showQuestion();
 }
 
 function show(id){if(id==="admin"&&role!=="admin"){show("home");msg("Accès réservé à l'administrateur.",true);return;}if(["history","admin"].includes(id)&&!user){show("home");msg("Connecte-toi d'abord.",true);return;}document.querySelectorAll(".screen").forEach(x=>x.classList.toggle("active",x.id===id));if(id==="history")history();if(id==="catalog")loadCatalog();if(id==="progress")loadProgress();if(id==="admin")admin();if(id==="settings")$("goalInput").value=state.goal;if(id==="practice")practice();}
