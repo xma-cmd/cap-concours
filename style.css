@@ -1,1 +1,35 @@
-*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#17243a;font-family:Arial,sans-serif;padding-bottom:75px}.topbar{background:#101d35;color:white;padding:15px;display:flex;gap:12px;align-items:center;position:sticky;top:0}.topbar>b{background:#39c7e8;color:#101d35;padding:13px;border-radius:10px}.topbar small{display:block;color:#b9c8df;font-size:11px}#connection{margin-left:auto;font-size:11px}main{max-width:680px;margin:auto;padding:22px 16px}.screen{display:none}.screen.active{display:block}h1{color:#101d35;margin:8px 0 18px}.eyebrow{color:#168eb5;font-size:11px;font-weight:bold;letter-spacing:1px}.card,.question-card{background:white;border-radius:16px;padding:17px;margin:14px 0;box-shadow:0 3px 12px #10213b0b}.hero{background:#18365d;color:white;border-radius:17px;padding:20px;margin:18px 0;display:flex;justify-content:space-between;align-items:center}.hero small{color:#b9ddec}.hero strong{font-size:25px}.stats,.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stats .card{margin:0}.stats strong{font-size:23px;color:#168eb5;display:block}.grid button{min-height:80px}button{border:0;border-radius:11px;background:#101d35;color:white;padding:13px;margin:5px 0;font-weight:bold;cursor:pointer}button:disabled{opacity:.4}input{display:block;width:100%;padding:13px;border:1px solid #dce4ee;border-radius:10px;margin:7px 0 12px}label{display:block;font-size:13px;font-weight:bold}.hidden{display:none!important}.back{background:transparent;color:#168eb5;padding-left:0}nav{position:fixed;bottom:0;background:white;width:100%;display:flex;justify-content:space-around;padding:10px}nav button{background:transparent;color:#18365d}.good{background:#e8f7ef;color:#176b43}.bad{background:#fff0f0;color:#a32d2d}.chosen{background:#e9f8fc;color:#18365d}.entry{border-bottom:1px solid #e5ebf2;padding:10px 0}.entry small,.muted{color:#718096}.muted{font-size:13px}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fb;color:#17243a;font-family:Arial,sans-serif;padding-bottom:85px}
+.topbar{background:#101d35;color:white;padding:15px;display:flex;gap:12px;align-items:center;position:sticky;top:0;z-index:10;box-shadow:0 3px 12px #0002}
+.topbar>b{background:#39c7e8;color:#101d35;padding:13px;border-radius:12px}
+.topbar small{display:block;color:#b9c8df;font-size:11px;margin-top:3px}
+#connection{margin-left:auto;font-size:11px}
+main{max-width:680px;margin:auto;padding:20px 15px}
+.screen{display:none}
+.screen.active{display:block}
+h1{color:#101d35;margin:8px 0 18px;font-size:25px}
+h2{color:#18365d;font-size:19px}
+.eyebrow{color:#168eb5;font-size:11px;font-weight:bold;letter-spacing:1px}
+.card,.question-card{background:white;border-radius:16px;padding:17px;margin:14px 0;box-shadow:0 3px 12px #10213b0b}
+.hero{background:linear-gradient(120deg,#18365d,#176b91);color:white;border-radius:17px;padding:20px;margin:18px 0;display:flex;justify-content:space-between;align-items:center}
+.hero small{color:#b9ddec}
+.hero strong{font-size:25px}
+.stats,.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stats .card{margin:0}
+.stats strong{font-size:23px;color:#168eb5;display:block}
+.grid button{min-height:75px}
+button{border:0;border-radius:11px;background:#101d35;color:white;padding:13px;margin:5px 0;font-weight:bold;cursor:pointer;transition:background .2s}
+button:disabled{opacity:.4}
+button:active{transform:scale(.98)}
+input{display:block;width:100%;padding:13px;border:1px solid #dce4ee;border-radius:10px;margin:7px 0 12px;font-size:15px}
+label{display:block;font-size:13px;font-weight:bold}
+.hidden{display:none!important}
+.back{background:transparent;color:#168eb5;padding-left:0}
+nav{position:fixed;bottom:0;left:0;background:white;width:100%;display:flex;justify-content:flex-start;gap:5px;padding:9px 7px;overflow-x:auto;white-space:nowrap;z-index:20;box-shadow:0 -3px 15px #10213b12}
+nav button{background:#f0f5fa;color:#18365d;font-size:12px;padding:12px 13px;flex:0 0 auto;margin:0}
+.good{background:#e8f7ef;color:#176b43}
+.bad{background:#fff0f0;color:#a32d2d}
+.chosen{background:#e9f8fc;color:#18365d}
+.entry{border-bottom:1px solid #e5ebf2;padding:10px 0}
+.entry small,.muted{color:#718096}
+.muted{font-size:13px}
