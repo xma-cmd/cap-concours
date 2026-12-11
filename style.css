@@ -72,3 +72,17 @@ nav{justify-content:center;padding:10px}
   font-size:13px;
   line-height:1.6;
 }
+nav{
+  overflow:visible !important;
+  z-index:1000;
+}
+
+.nav-menu{
+  position:relative;
+  display:block;
+}
+
+.nav-menu[open] .nav-menu-items{
+  display:grid;
+  z-index:1001;
+}
