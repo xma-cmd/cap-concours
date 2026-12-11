@@ -129,8 +129,58 @@ async function loadChapters(subjectId){
     <article class="card">
       <h3>${safe(ch.title)}</h3>
       <p>${safe(ch.description)}</p>
+      <button data-chapter-id="${ch.id}">
+        Ouvrir le cours
+      </button>
     </article>
   `).join("");
+
+  list.querySelectorAll("[data-chapter-id]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      loadCourse(btn.dataset.chapterId, subjectId);
+    });
+  });
+}
+async function loadCourse(chapterId, subjectId){
+  const list = $("chapterList");
+  list.innerHTML = "Chargement du cours...";
+
+  const {data, error} = await sb
+    .from("courses")
+    .select("introduction, content, key_points, examples")
+    .eq("chapter_id", chapterId)
+    .maybeSingle();
+
+  if(error){
+    list.textContent = "Erreur : " + error.message;
+    return;
+  }
+
+  if(!data){
+    list.textContent = "Aucun cours disponible pour ce chapitre.";
+    return;
+  }
+
+  list.innerHTML = `
+    <button id="backChapters">← Retour aux chapitres</button>
+    <article class="card">
+      <h2>Introduction</h2>
+      <p>${safe(data.introduction)}</p>
+
+      <h2>Cours détaillé</h2>
+      <p style="white-space:pre-line">${safe(data.content)}</p>
+
+      <h2>À retenir</h2>
+      <p style="white-space:pre-line">${safe(data.key_points)}</p>
+
+      <h2>Exemples pratiques</h2>
+      <p style="white-space:pre-line">${safe(data.examples)}</p>
+    </article>
+  `;
+
+  $("backChapters").addEventListener("click", () => {
+    loadChapters(subjectId);
+  });
 }
 
 function show(id){if(id==="admin"&&role!=="admin"){show("home");msg("Accès réservé à l'administrateur.",true);return;}if(["history","admin"].includes(id)&&!user){show("home");msg("Connecte-toi d'abord.",true);return;}document.querySelectorAll(".screen").forEach(x=>x.classList.toggle("active",x.id===id));if(id==="history")history();if(id==="catalog")loadCatalog();if(id==="progress")loadProgress();if(id==="admin")admin();if(id==="settings")$("goalInput").value=state.goal;if(id==="practice")practice();}
